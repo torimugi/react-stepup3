@@ -1,14 +1,14 @@
 import PrimaryButton from './components/atoms/button/PrimaryButton'
-
+import SecondaryButton from './components/atoms/button/SecondaryButton'
 
 function App() {
   const onClickButton = () => {
-    console.log('クリックされました');
   };
 
   return (
     <div>
-      <PrimaryButton onClick={onClickButton} className="bg-blue-500">テスト８</PrimaryButton>
+      <PrimaryButton onClick={onClickButton} >テスト</PrimaryButton>
+      <SecondaryButton onClick={onClickButton} >検索</SecondaryButton>
     </div>
   );
 };
