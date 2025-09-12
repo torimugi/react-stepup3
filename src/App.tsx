@@ -3,9 +3,25 @@ import SecondaryButton from './components/atoms/button/SecondaryButton'
 import SearchInput from './components/molecules/SearchInput'
 import UserCard from './components/organisms/user/UserCard'
 
-function App() {
+interface AppProps {
+    name: string;
+    email: string;
+    tel: string;
+    company: string;
+    web: string;
+}
+
+function App(props: AppProps) {
   const onClickButton = () => {
   };
+
+  const user = {
+    name: "ゆう",
+    email: "yuyu@example.com",
+    tel: "000-0000-0000",
+    company: "株式会社ゆう",
+    web: "https://yuu.com"
+};
 
   return (
     <div className='p-4'>
@@ -17,7 +33,7 @@ function App() {
       <SearchInput />
       </div>
       <div className="flex justify-center">
-      <UserCard />
+      <UserCard user={user}/>
       </div>
     </div>
   );
