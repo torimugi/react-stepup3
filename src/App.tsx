@@ -3,15 +3,7 @@ import SecondaryButton from './components/atoms/button/SecondaryButton'
 import SearchInput from './components/molecules/SearchInput'
 import UserCard from './components/organisms/user/UserCard'
 
-interface AppProps {
-    name: string;
-    email: string;
-    tel: string;
-    company: string;
-    web: string;
-}
-
-function App(props: AppProps) {
+function App() {
   const onClickButton = () => {
   };
 
@@ -20,11 +12,12 @@ function App(props: AppProps) {
     email: "yuyu@example.com",
     tel: "000-0000-0000",
     company: "株式会社ゆう",
-    web: "https://yuu.com"
+    web: "https://yuu.com",
+    image: "https://aikenonline.jp/contents/wp-content/uploads/2025/05/%E3%83%91%E3%82%B0-%E6%80%A7%E6%A0%BC-768x474.png"
 };
 
   return (
-    <div className='p-4'>
+    <div className='p-4 bg-amber-400'>
       <div className="flex justify-center gap-2">
         <PrimaryButton onClick={onClickButton} >テスト</PrimaryButton>
         <SecondaryButton onClick={onClickButton} >検索</SecondaryButton>
