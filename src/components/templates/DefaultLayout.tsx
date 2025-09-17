@@ -7,7 +7,9 @@ const DefaultLayout = (props: { children: React.ReactNode }) => {
         <>
             <Header/>
             <main>{props.children}</main>
-            <Footer/>
+            <div className="fixed bottom-0 inset-x-0">
+            <Footer />
+            </div>
         </>
     );
 };
