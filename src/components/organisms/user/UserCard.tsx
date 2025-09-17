@@ -10,12 +10,13 @@ interface UserCardProps {
         web: string;
         image: string;
     }
+    isAdmin: boolean;
 }
 
-const UserCard = ({ user }: UserCardProps) => {
+const UserCard = ({ user, isAdmin }: UserCardProps) => {
     return (
         <Card>
-            <UserIconWithName image={user.image} name={user.name}/>
+            <UserIconWithName image={user.image} name={user.name} isAdmin={isAdmin}/>
             <dl className="space-y-4 mt-4">
                 <div className="flex flex-row">
                     <dt className="w-24 font-medium">メール</dt>
