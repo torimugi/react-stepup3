@@ -1,7 +1,14 @@
+import { useContext } from "react";
+// インポート元をUserProvider.tsxからUserContext.tsxに変更
+import { UserContext } from "../../../providers/UserContext"; 
+
 const UserIconWithName = (props: { image: string; name: string; isAdmin: boolean }) => {
 
     const { image, name, isAdmin } = props;
-    
+    // context の型が推論されるようになります
+    const contextName = useContext(UserContext); 
+    console.log(contextName); // "ゆう" と表示されるはず
+
     return (
         <div>
             <div className="flex justify-center p-2">
