@@ -1,6 +1,5 @@
 import SearchInput from "../molecules/SearchInput";
 import UserCard from "../organisms/user/UserCard";
-import { useLocation } from "react-router-dom";
 
 const users = [ ...Array(10).keys() ].map((val) => {
     return {
@@ -15,8 +14,6 @@ const users = [ ...Array(10).keys() ].map((val) => {
 });
 
 const User = () => {
-    const { state } = useLocation();
-    const isAdmin = state ? state.isAdmin : false;
     return (
         <div className="flex items-center flex-col px-4">
             <div className="w-full max-w-screen-xl py-4">
@@ -28,7 +25,7 @@ const User = () => {
                 </div>
                 <div className="pt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     {users.map((user) => (
-                        <UserCard key={user.id} user={user} isAdmin={isAdmin} />
+                        <UserCard key={user.id} user={user} />
                     ))}
                 </div>
             </div>

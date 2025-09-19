@@ -1,15 +1,15 @@
 import React from "react";
-// 先ほど作成したファイルからUserContextをインポートする
-import { UserContext } from "./UserContext"; 
+import { UserContext, type User } from "./UserContext";
+import { useState } from "react";
 
 export const UserProvider = (props: { children: React.ReactNode }) => {
-    const { children } = props;
-    const contextName = "ゆう";
+  const { children } = props;
 
-    return (
-        // インポートしたUserContextのProviderを使用する
-        <UserContext.Provider value={{ contextName }}>
-            {children}
-        </UserContext.Provider>
-    );
+  const [userInfo, setUserInfo] = useState<User>(null);
+
+  return (
+    <UserContext.Provider value={{ userInfo, setUserInfo }}>
+      {children}
+    </UserContext.Provider>
+  );
 };

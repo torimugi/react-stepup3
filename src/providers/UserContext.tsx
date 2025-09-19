@@ -1,8 +1,17 @@
 import { createContext } from "react";
 
+export type User = {
+  id: number;
+  name: string;
+  isAdmin: boolean;
+} | null;
+
 export type UserContextType = {
-  contextName: string;
+  userInfo: User;
+  setUserInfo: (user: User) => void;
 };
 
-// このファイルではContextの作成とエクスポートのみを行う
-export const UserContext = createContext<UserContextType>({ contextName: "" });
+export const UserContext = createContext<UserContextType>({
+  userInfo: null,
+  setUserInfo: () => {},
+});

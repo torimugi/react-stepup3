@@ -2,12 +2,11 @@ import { useContext } from "react";
 // インポート元をUserProvider.tsxからUserContext.tsxに変更
 import { UserContext } from "../../../providers/UserContext"; 
 
-const UserIconWithName = (props: { image: string; name: string; isAdmin: boolean }) => {
+const UserIconWithName = (props: { image: string; name: string; }) => {
 
-    const { image, name, isAdmin } = props;
-    // context の型が推論されるようになります
-    const contextName = useContext(UserContext); 
-    console.log(contextName); // "ゆう" と表示されるはず
+    const { image, name } = props; 
+    const { userInfo } = useContext(UserContext);
+    const isAdmin = userInfo ? userInfo.isAdmin : false;
 
     return (
         <div>
