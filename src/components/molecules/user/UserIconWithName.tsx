@@ -1,8 +1,10 @@
 import { useContext } from "react";
 // インポート元をUserProvider.tsxからUserContext.tsxに変更
 import { UserContext } from "../../../providers/UserContext"; 
+import { memo } from "react";
 
-const UserIconWithName = (props: { image: string; name: string; }) => {
+const UserIconWithName = memo((props: { image: string; name: string; }) => {
+    console.log("UserIconWithName");
 
     const { image, name } = props; 
     const { userInfo } = useContext(UserContext);
@@ -19,6 +21,6 @@ const UserIconWithName = (props: { image: string; name: string; }) => {
             </div>
         </div>
     )
-};
+});
 
 export default UserIconWithName;

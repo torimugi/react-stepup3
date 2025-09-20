@@ -1,5 +1,6 @@
 import Card from "../../atoms/card/Card";
 import UserIconWithName from "../../molecules/user/UserIconWithName";
+import { memo } from "react";
 
 interface UserCardProps {
     user: {
@@ -12,7 +13,8 @@ interface UserCardProps {
     }
 }
 
-const UserCard = ({ user }: UserCardProps) => {
+const UserCard = memo(({ user }: UserCardProps) => {
+    console.log("UserCard");
     return (
         <Card>
             <UserIconWithName image={user.image} name={user.name}/>
@@ -36,6 +38,6 @@ const UserCard = ({ user }: UserCardProps) => {
             </dl>
         </Card>
     );
-};
+});
 
 export default UserCard;

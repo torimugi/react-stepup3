@@ -1,7 +1,9 @@
 import PrimaryButton from "../atoms/button/PrimaryButton";
 import Input from "../atoms/input/Input";
+import { memo } from "react";
 
-const SearchInput = () => {
+const SearchInput = memo(() => {
+    console.log("SearchInput");
     return (
         <div className="flex flex-row">
             <div>
@@ -12,6 +14,6 @@ const SearchInput = () => {
             </div>
         </div>
     );
-};
+});
 
 export default SearchInput;
