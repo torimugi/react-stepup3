@@ -4,7 +4,6 @@ import User from "../components/pages/User";
 import DefaultLayout from "../components/templates/DefaultLayout";
 import HeaderOnly from "../components/templates/HeaderOnly";
 
-
 const Router = () => {
     return (
         <BrowserRouter>
